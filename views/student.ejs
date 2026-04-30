@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Students</title>
+</head>
+<body>
+    <h1>All Students</h1>
+
+    <a href="/api/add_new">Add New Student</a>
+    <hr>
+
+    <ul>
+        <% data.forEach(student => { %>
+            <li>
+                <strong><%= student.name %></strong> <br>
+                <strong>Roll NO: <%= student.rollno %></strong> <br>
+                <strong>Branch: <%= student.branch %></strong> <br>
+                <strong>Marks: <%= student.marks %></strong> <br>
+
+                <a href="/api/student/<%= student._id %>">View</a> <br>
+
+                <form action="/api/student/<%= student._id %>?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form><br>
+
+                <a href="/api/student/<%= student._id %>/edit">Edit</a>
+            </li> 
+        <% }) %>
+    </ul>
+
+    <a href="/">Back to Home</a>
+</body>
+</html>
